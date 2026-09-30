@@ -1,0 +1,47 @@
+{
+  "checked_at": "2026-09-30T13:38:44+00:00",
+  "platform": "linux",
+  "python": "3.11.15",
+  "tools": [
+    {
+      "tool": "codex",
+      "label": "OpenAI Codex CLI",
+      "exe": "codex",
+      "installed": false,
+      "path": null,
+      "api_key_env_present": [],
+      "version": null,
+      "login": "not_installed",
+      "billing": "n/a",
+      "headless_supported": null,
+      "note": "설치되어 있지 않음"
+    },
+    {
+      "tool": "claude",
+      "label": "Claude Code CLI",
+      "exe": "claude",
+      "installed": true,
+      "path": "/opt/node22/bin/claude",
+      "api_key_env_present": [],
+      "version": "2.1.285 (Claude Code)",
+      "headless_supported": true,
+      "headless_command": "claude -p --output-format text --no-session-persistence --tools WebSearch,WebFetch --allowedTools WebSearch,WebFetch",
+      "login": "logged_in",
+      "billing": "subscription_or_oauth",
+      "auth_method": "oauth_token"
+    },
+    {
+      "tool": "antigravity",
+      "label": "Google Antigravity CLI (agy)",
+      "exe": "agy",
+      "installed": false,
+      "path": null,
+      "api_key_env_present": [],
+      "version": null,
+      "login": "not_installed",
+      "billing": "n/a",
+      "headless_supported": null,
+      "note": "설치되어 있지 않음"
+    }
+  ]
+}

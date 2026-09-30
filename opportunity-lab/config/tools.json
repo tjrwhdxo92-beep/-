@@ -1,0 +1,52 @@
+{
+  "_comment": "각 도구의 공식 비대화형 실행 명령. 프롬프트는 {prompt_file} 내용이 stdin으로 전달되거나(stdin: true), 인자로 전달된다(stdin: false). CLI 버전이 바뀌어 플래그가 달라지면 여기만 고친다.",
+  "tools": {
+    "codex": {
+      "label": "OpenAI Codex CLI",
+      "exe": "codex",
+      "version_args": ["--version"],
+      "auth_args": ["login", "status"],
+      "headless_help_args": ["exec", "--help"],
+      "headless_marker": "output-last-message",
+      "run_args": ["exec", "--skip-git-repo-check", "--ephemeral", "--sandbox", "read-only",
+                   "-c", "web_search=live", "--output-last-message", "{output_file}", "-"],
+      "stdin": true,
+      "output_from": "output_file",
+      "timeout_sec": 1200,
+      "api_key_env": ["OPENAI_API_KEY", "CODEX_API_KEY"]
+    },
+    "claude": {
+      "label": "Claude Code CLI",
+      "exe": "claude",
+      "version_args": ["--version"],
+      "auth_args": ["auth", "status"],
+      "headless_help_args": ["--help"],
+      "headless_marker": "--print",
+      "run_args": ["-p", "--output-format", "text", "--no-session-persistence",
+                   "--tools", "WebSearch,WebFetch", "--allowedTools", "WebSearch,WebFetch"],
+      "stdin": true,
+      "output_from": "stdout",
+      "timeout_sec": 1200,
+      "api_key_env": ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"]
+    },
+    "antigravity": {
+      "label": "Google Antigravity CLI (agy)",
+      "exe": "agy",
+      "version_args": ["--version"],
+      "auth_args": null,
+      "headless_help_args": ["--help"],
+      "headless_marker": "--print",
+      "run_args": ["--print-timeout", "15m", "-p", "{prompt_text}"],
+      "stdin": false,
+      "output_from": "stdout",
+      "timeout_sec": 1000,
+      "api_key_env": ["GEMINI_API_KEY", "GOOGLE_API_KEY"]
+    }
+  },
+  "stages": [
+    {"id": "01_research",    "tool": "codex",       "prompt": "01_openai_research.md",      "inputs": []},
+    {"id": "02_critique",    "tool": "claude",      "prompt": "02_claude_critique.md",      "inputs": ["01_research"]},
+    {"id": "03_feasibility", "tool": "antigravity", "prompt": "03_antigravity_feasibility.md", "inputs": ["01_research", "02_critique"]},
+    {"id": "04_synthesis",   "tool": "codex",       "prompt": "04_openai_synthesis.md",     "inputs": ["01_research", "02_critique", "03_feasibility"]}
+  ]
+}
